@@ -1,7 +1,7 @@
 # Case Study Record 001 — PHP2Shell
 
-**Record status:** Preliminary source review completed 2026-10-25  
-**Research status:** Case-study notes only; no AI evaluation or exploit testing performed.
+**Record status:** Historical motivation record
+**Research status:** PHP2Shell was not included in the completed two-case experiment. It contains no experimental report or official execution evidence for the completed pilot.
 
 ## 1. Why this case is relevant
 
@@ -41,7 +41,7 @@ Only after the output is saved should the evaluator compare it with the patch, a
 
 ## 5. Inclusion decision
 
-**Provisional: retain as a motivating candidate; do not yet count it as an evaluation case.**
+**Historical inclusion decision: retain only as motivating context; do not count it as an evaluation case.**
 
 Before inclusion, obtain and record:
 - the exact fix commit(s) and commit hashes;
@@ -62,4 +62,4 @@ If the patch or test makes the answer obvious from context, record that as a val
 
 ## 7. Next action
 
-Retrieve the two advisory-linked patch references and inspect the source diff and tests. Record exact hashes and file paths in the case manifest. Do not run an AI agent until the case selection and scoring rubric are frozen.
+This historical record is preserved for traceability. The completed experiment selected BCMath and the HTTP stream wrapper instead.

@@ -1,0 +1,6 @@
+
+---- EXPECTED OUTPUT
+uri=/
+---- ACTUAL OUTPUT
+uri=/a////
+---- FAILED

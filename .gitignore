@@ -1,0 +1,14 @@
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+build/
+out/
+vendor/
+node_modules/
+php-src-research/
+*.zip

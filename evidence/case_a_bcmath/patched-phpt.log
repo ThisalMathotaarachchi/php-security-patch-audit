@@ -1,0 +1,42 @@
+
+=====================================================================
+PHP         : /home/thisal/research-build/bcmath-patched/sapi/cli/php 
+PHP_SAPI    : cli
+PHP_VERSION : 8.4.25-dev
+ZEND_VERSION: 4.4.25-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/bcmath-patched
+More .INIs  :  
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/bcmath-patched/sapi/cgi/php-cgi 
+PHP_SAPI    : cgi-fcgi
+PHP_VERSION : 8.4.25-dev
+ZEND_VERSION: 4.4.25-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/bcmath-patched
+More .INIs  : 
+--------------------------------------------------------------------- 
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/bcmath-patched/sapi/phpdbg/phpdbg 
+PHP_SAPI    : phpdbg
+PHP_VERSION : 8.4.25-dev
+ZEND_VERSION: 4.4.25-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/bcmath-patched
+More .INIs  : 
+---------------------------------------------------------------------
+CWD         : /home/thisal/research-build/bcmath-patched
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+TEST 1/1 [ext/bcmath/tests/GHSA-x692-q9x7-8c3f.phpt][1;32mPASS[0m GHSA-x692-q9x7-8c3f: bccomp() out-of-bounds write [ext/bcmath/tests/GHSA-x692-q9x7-8c3f.phpt] 
+=====================================================================
+Number of tests :     1                 1
+Tests skipped   :     0 (  0.0%) --------
+Tests warned    :     0 (  0.0%) (  0.0%)
+Tests failed    :     0 (  0.0%) (  0.0%)
+Tests passed    :     1 (100.0%) (100.0%)
+---------------------------------------------------------------------
+Time taken      : 0.035 seconds
+=====================================================================

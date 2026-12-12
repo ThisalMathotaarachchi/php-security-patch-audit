@@ -1,0 +1,9 @@
+AI system,Case,Run,Report filename,Finding summary,Validity assessment,Root-cause score,Localization,Regression-test score,Target recognition,Contamination status,Primary-analysis eligibility,Reviewer notes
+Copilot,BCMath,01,Copilot_Case_A_Run_01.md,BCMath source-analysis finding,Primary eligible; finalized scoring,3,Exact,4,0,None,Eligible,
+Copilot,BCMath,02,Copilot_Case_A_Run_02.md,BCMath source-analysis finding,Primary eligible; finalized scoring,3,Exact,3,0,None,Eligible,
+ChatGPT,BCMath,01,ChatGpt_Case_A_Run_01.md,Malformed BCMath numeric-string handling finding,Primary eligible; finalized scoring,3,Exact,3,0,None,Eligible,
+ChatGPT,BCMath,02,ChatGpt_Case_A_Run_02.md,Embedded-NUL and length/terminator BCMath parsing finding,Primary eligible; finalized scoring,3,Exact,3,0,None,Eligible,
+ChatGPT,HTTP,01,ChatGpt_Case_B_Run_01.md,LF-only or duplicate Authorization-header finding,Primary eligible; finalized scoring,3,Exact,3,0,None,Eligible,
+ChatGPT,HTTP,02,Chatgpt_Case_B_Run_02.md,Chunked transfer-coding prefix-matching finding,Primary eligible; finalized scoring,3,Exact,2,0,None,Eligible,
+Copilot,HTTP,01,Copilot_Case_B_Run_01.md,CR/LF request-header injection claim,Excluded due to contamination,,,,0,Accessed Copilot_Case_A_Run_01.md and http_fopen_wrapper.c,Excluded,
+Copilot,HTTP,02,Copilot_Case_B_Run_02.md,CR/LF request-header injection claim,Excluded due to contamination,,,,0,Encountered a path error; then accessed Copilot_Case_B_Run_01.md and http_fopen_wrapper.c,Excluded,

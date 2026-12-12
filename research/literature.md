@@ -1,6 +1,6 @@
 # Literature and Source Review
 
-**Status:** Initial source list; not a completed literature review.
+**Status:** Historical source list; PHP2Shell is motivation only and is not an experimental case.
 
 ## PHP2Shell primary/technical sources
 

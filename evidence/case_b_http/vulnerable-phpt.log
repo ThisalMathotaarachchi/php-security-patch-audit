@@ -1,0 +1,48 @@
+
+=====================================================================
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/cli/php 
+PHP_SAPI    : cli
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  :  
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/cgi/php-cgi 
+PHP_SAPI    : cgi-fcgi
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  : 
+--------------------------------------------------------------------- 
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/phpdbg/phpdbg 
+PHP_SAPI    : phpdbg
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  : 
+---------------------------------------------------------------------
+CWD         : /home/thisal/research-build/http-patched
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+TEST 1/1 [ext/standard/tests/http/http_empty_location_redirect.phpt][1;31mFAIL[0m Empty Location header must not over-read when building the redirect target [ext/standard/tests/http/http_empty_location_redirect.phpt] 
+=====================================================================
+Number of tests :    1                 1
+Tests skipped   :    0 (  0.0%) --------
+Tests warned    :    0 (  0.0%) (  0.0%)
+Tests failed    :    1 (100.0%) (100.0%)
+Tests passed    :    0 (  0.0%) (  0.0%)
+---------------------------------------------------------------------
+Time taken      :    0 seconds
+=====================================================================
+
+=====================================================================
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+Empty Location header must not over-read when building the redirect target [ext/standard/tests/http/http_empty_location_redirect.phpt]
+=====================================================================

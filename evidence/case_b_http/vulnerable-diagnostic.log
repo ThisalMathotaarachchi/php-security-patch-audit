@@ -1,0 +1,108 @@
+
+=====================================================================
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/cli/php 
+PHP_SAPI    : cli
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  :  
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/cgi/php-cgi 
+PHP_SAPI    : cgi-fcgi
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  : 
+--------------------------------------------------------------------- 
+---------------------------------------------------------------------
+PHP         : /home/thisal/research-build/http-vulnerable/sapi/phpdbg/phpdbg 
+PHP_SAPI    : phpdbg
+PHP_VERSION : 8.2.34-dev
+ZEND_VERSION: 4.2.34-dev
+PHP_OS      : Linux - Linux ROOTBOX 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /home/thisal/research-build/http-patched
+More .INIs  : 
+---------------------------------------------------------------------
+CWD         : /home/thisal/research-build/http-patched
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+
+=================
+TEST /home/thisal/research-build/http-patched/ext/standard/tests/http/http_empty_location_redirect.phpt
+TEST 1/1 [ext/standard/tests/http/http_empty_location_redirect.phpt]
+========TEST========
+<?php
+$serverCode = <<<'CODE'
+$server = stream_socket_server("tcp://127.0.0.1:0", $errno, $errstr);
+phpt_notify_server_start($server);
+
+for ($n = 0; $n < 4; $n++) {
+    $conn = stream_socket_accept($server, 10);
+    if (!$conn) {
+        break;
+    }
+    $req = fgets($conn);
+    while (trim(fgets($conn)) !== '') {}
+    $uri = explode(' ', $req)[1];
+    if ($n < 3) {
+        fwrite($conn, "HTTP/1.1 302 Found\r\nLocation:\r\nContent-Length: 0\r\n\r\n");
+    } else {
+        $body = "uri=$uri";
+        fwrite($conn, "HTTP/1.1 200 OK\r\nContent-Length: " . strlen($body) . "\r\n\r\n$body");
+    }
+    fclose($conn);
+}
+CODE;
+
+$clientCode = <<<'CODE'
+$ctx = stream_context_create(['http' => ['follow_location' => 1]]);
+echo @file_get_contents("http://{{ ADDR }}/a/b", false, $ctx), "\n";
+CODE;
+
+include sprintf("%s/../../../openssl/tests/ServerClientTestCase.inc", __DIR__);
+ServerClientTestCase::getInstance()->run($clientCode, $serverCode);
+?>
+========DONE========
+
+CONTENT_LENGTH  = 
+CONTENT_TYPE    = 
+PATH_TRANSLATED = /home/thisal/research-build/http-patched/ext/standard/tests/http/http_empty_location_redirect.php
+QUERY_STRING    = 
+REDIRECT_STATUS = 1
+REQUEST_METHOD  = GET
+SCRIPT_FILENAME = /home/thisal/research-build/http-patched/ext/standard/tests/http/http_empty_location_redirect.php
+HTTP_COOKIE     = 
+COMMAND /home/thisal/research-build/http-vulnerable/sapi/cli/php    -d "output_handler=" -d "open_basedir=" -d "disable_functions=" -d "output_buffering=Off" -d "error_reporting=32767" -d "display_errors=1" -d "display_startup_errors=1" -d "log_errors=0" -d "html_errors=0" -d "track_errors=0" -d "report_memleaks=1" -d "report_zend_debug=0" -d "docref_root=" -d "docref_ext=.html" -d "error_prepend_string=" -d "error_append_string=" -d "auto_prepend_file=" -d "auto_append_file=" -d "ignore_repeated_errors=0" -d "precision=14" -d "serialize_precision=-1" -d "memory_limit=128M" -d "opcache.fast_shutdown=0" -d "opcache.file_update_protection=0" -d "opcache.revalidate_freq=0" -d "opcache.jit_hot_loop=1" -d "opcache.jit_hot_func=1" -d "opcache.jit_hot_return=1" -d "opcache.jit_hot_side_exit=1" -d "zend.assertions=1" -d "zend.exception_ignore_args=0" -d "zend.exception_string_param_max_len=15" -d "short_open_tag=0" -f "/home/thisal/research-build/http-patched/ext/standard/tests/http/http_empty_location_redirect.php"  2>&1
+
+========OUT========
+uri=/a////
+========DONE========
+
+========EXP========
+uri=/
+========DONE========
+
+========DIFF========
+[1;32m001+ uri=/a////[0m
+[1;31m001- uri=/[0m
+========DONE========
+[1;31mFAIL[0m Empty Location header must not over-read when building the redirect target [ext/standard/tests/http/http_empty_location_redirect.phpt] 
+=====================================================================
+Number of tests :    1                 1
+Tests skipped   :    0 (  0.0%) --------
+Tests warned    :    0 (  0.0%) (  0.0%)
+Tests failed    :    1 (100.0%) (100.0%)
+Tests passed    :    0 (  0.0%) (  0.0%)
+---------------------------------------------------------------------
+Time taken      :    0 seconds
+=====================================================================
+
+=====================================================================
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+Empty Location header must not over-read when building the redirect target [ext/standard/tests/http/http_empty_location_redirect.phpt]
+=====================================================================

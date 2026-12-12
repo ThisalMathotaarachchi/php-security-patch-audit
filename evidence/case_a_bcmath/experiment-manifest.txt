@@ -1,0 +1,26 @@
+CASE: CVE-2026-17544 / GHSA-x692-q9x7-8c3f
+DATE: 2026-11-07T19:40:54+05:30
+
+SYSTEM
+Linux ROOTBOX 6.18.54.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026 x86_64 GNU/Linux
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+VULNERABLE SOURCE
+d3f361c3b7ff7d9fd428f9ee5112885898cb4e43
+
+PATCHED SOURCE
+4f83876af75d43b24cf3ed567394451f42e6bca1
+
+BUILD FLAGS
+CFLAGS_CLEAN = -fno-common -Wstrict-prototypes -Wformat-truncation -Wlogical-op -Wduplicated-cond -Wno-clobbered -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -O1 -g -fsanitize=address -fno-omit-frame-pointer -ffp-contract=off -fvisibility=hidden -Wimplicit-fallthrough=1 -DZEND_SIGNALS $(PROF_FLAGS)
+
+TEST FILE
+0cf19f133f876150258f0539cb736220b3d6f3672cc9025ff529488a72e1557c  bcmath-patched/ext/bcmath/tests/GHSA-x692-q9x7-8c3f.phpt
+
+EVIDENCE FILE CHECKSUMS
+1ef493585c0e01f043a36031f906e4ba77313b76aa85dd30809b9d1356bd3fb8  evidence/bcmath/patched-asan.log
+7ad5e5e1fb0b17711f3bca219384a6b1b5d865ba84f0103c625e3966f6c8b7cd  evidence/bcmath/patched-exit.txt
+1e1adf449048af0ca8f98fe44322972dec77890493bfd7361d743cdb7053fec5  evidence/bcmath/patched-phpt.log
+e3e7e945a416e2df8463bcbed765a0c4f5c9d47e543271b14ac3b2ca411939d2  evidence/bcmath/vulnerable-asan.log
+4adca9084b02c70d982198f1e30ff174162c1dbcd3513b0ff03187e2bbed0445  evidence/bcmath/vulnerable-exit.txt
+de2bb76e0b091b2e5a219406584a89a5150794485cc47d32fe903a189f6a9a43  evidence/bcmath/vulnerable-phpt.log
